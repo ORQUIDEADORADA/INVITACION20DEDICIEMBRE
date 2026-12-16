@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Oficial de Gala - Líderes del mañana | El Amauta José Carlos Mariátegui</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: {
+                            50: '#fdfcf9',
+                            100: '#fbf9f5',
+                            200: '#f5f0e8',
+                            300: '#e9e3d5'
+                        },
+                        nudeRose: {
+                            soft: '#f3d0d7',
+                            light: '#e6a4b4',
+                            base: '#d48c9a',
+                            deep: '#9e5a68'
+                        },
+                        silverSlate: {
+                            light: '#cbd5e1',
+                            base: '#94a3b8',
+                            slate: '#64748b',
+                            dark: '#334155',
+                            deep: '#1e293b'
+                        },
+                        gold: {
+                            light: '#f3e5ab',
+                            base: '#c5a059',
+                            dark: '#9c7a38'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        cursive: ['Great Vibes', 'cursive']
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'shimmer': 'shimmer 6s linear infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-7px)' }
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons & Confetti -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f5f0e8;
+            color: #1e293b;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Textura sutil de papel editorial marfil cálido luminoso */
+        .ivory-paper-bg {
+            background-color: #f5f0e8;
+            background-image:
+                radial-gradient(rgba(197, 160, 89, 0.14) 1px, transparent 1px),
+                radial-gradient(rgba(230, 164, 180, 0.14) 1px, transparent 1px),
+                linear-gradient(135deg, #fbf9f5 0%, #f5f0e8 55%, #ece5d8 100%);
+            background-size: 34px 34px, 34px 34px, 100% 100%;
+            background-position: 0 0, 17px 17px, 0 0;
+        }
+
+        /* Tarjeta editorial principal luminosa con doble marco dorado suave y rosa nude/plata */
+        .editorial-card {
+            background: linear-gradient(165deg, #fbf9f5 0%, #f9f6ef 55%, #f5f0e8 100%);
+            border: 2px solid #c5a059;
+            box-shadow:
+                0 28px 65px rgba(30, 41, 59, 0.14),
+                0 10px 28px rgba(230, 164, 180, 0.18),
+                inset 0 0 0 4px #fbf9f5,
+                inset 0 0 0 5.5px rgba(148, 163, 184, 0.45);
+        }
+
+        /* Marco interior con esquinas redondeadas elegantes */
+        .inner-frame {
+            border: 1.5px solid rgba(230, 164, 180, 0.5);
+            border-radius: 1.25rem;
+            position: relative;
+            background: rgba(255, 255, 255, 0.68);
+        }
+
+        /* Píldora Plomo Plata elegante con borde Dorado suave */
+        .promo-pill {
+            background: linear-gradient(135deg, #334155 0%, #64748b 55%, #334155 100%);
+            border: 2px solid #c5a059;
+            box-shadow: 0 6px 18px rgba(51, 65, 85, 0.24);
+        }
+
+        /* Degradado metálico elegante en Rosa Nude, Plomo Plata y Oro Suave */
+        .nude-silver-title {
+            background: linear-gradient(135deg, #334155 0%, #9e5a68 42%, #e6a4b4 72%, #9c7a38 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Paneles internos claros con realce suave */
+        .editorial-panel {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(251, 249, 245, 0.97) 100%);
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            box-shadow: 0 8px 22px rgba(30, 41, 59, 0.06);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .editorial-panel:hover {
+            transform: translateY(-2px);
+            border-color: #e6a4b4;
+            box-shadow: 0 12px 28px rgba(230, 164, 180, 0.2);
+        }
+
+        /* Botón principal en Plomo Plata / Rosa Nude con borde Dorado */
+        .btn-nude-silver {
+            background: linear-gradient(135deg, #64748b 0%, #334155 55%, #1e293b 100%);
+            border: 1.5px solid #c5a059;
+            color: #fbf9f5;
+            box-shadow: 0 8px 22px rgba(51, 65, 85, 0.25);
+            transition: all 0.35s ease;
+        }
+
+        .btn-nude-silver:hover {
+            background: linear-gradient(135deg, #e6a4b4 0%, #9e5a68 55%, #334155 100%);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(158, 90, 104, 0.3);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f5f0e8; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #e6a4b4, #64748b);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen ivory-paper-bg select-none overflow-x-hidden">
+
+    <!-- CANVAS DE PARTÍCULAS ROSA NUDE, PLATA Y ORO -->
+    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- ==================================================== -->
+    <!-- PANTALLA DE BIENVENIDA EDITORIAL LUMINOSA             -->
+    <!-- ==================================================== -->
+    <div id="introScreen" class="fixed inset-0 z-50 flex items-center justify-center ivory-paper-bg transition-all duration-1000 overflow-hidden px-4">
+        <!-- Ondas decorativas esquina superior izquierda (Rosa Nude, Plomo Plata y Oro Suave) -->
+        <svg class="fixed top-0 left-0 w-56 sm:w-80 h-auto pointer-events-none z-0" viewBox="0 0 320 240" fill="none" aria-hidden="true">
+            <path d="M0 0H320C245 35 170 95 110 155C65 200 28 228 0 240V0Z" fill="#f3d0d7"/>
+            <path d="M0 0H285C215 32 145 85 88 142C48 182 22 208 0 220V0Z" fill="#c5a059"/>
+            <path d="M0 0H268C198 30 132 78 78 132C42 168 18 192 0 204V0Z" fill="#94a3b8"/>
+            <path d="M0 0H210C152 25 102 62 56 106C28 134 12 152 0 162V0Z" fill="#64748b"/>
+            <path d="M272 0C205 32 138 82 82 138C45 175 20 198 0 212" stroke="#f3e5ab" stroke-width="2.5"/>
+        </svg>
+
+        <!-- Ondas decorativas esquina inferior derecha (Rosa Nude, Plomo Plata y Oro Suave) -->
+        <svg class="fixed bottom-0 right-0 w-56 sm:w-80 h-auto pointer-events-none z-0 rotate-180" viewBox="0 0 320 240" fill="none" aria-hidden="true">
+            <path d="M0 0H320C245 35 170 95 110 155C65 200 28 228 0 240V0Z" fill="#f3d0d7"/>
+            <path d="M0 0H285C215 32 145 85 88 142C48 182 22 208 0 220V0Z" fill="#c5a059"/>
+            <path d="M0 0H268C198 30 132 78 78 132C42 168 18 192 0 204V0Z" fill="#94a3b8"/>
+            <path d="M0 0H210C152 25 102 62 56 106C28 134 12 152 0 162V0Z" fill="#64748b"/>
+            <path d="M272 0C205 32 138 82 82 138C45 175 20 198 0 212" stroke="#f3e5ab" stroke-width="2.5"/>
+        </svg>
+
+        <div class="relative z-10 max-w-xl w-full text-center flex flex-col items-center p-8 sm:p-11 rounded-3xl editorial-card">
+            <!-- Ilustración SVG Birrete Plomo Plata con Listón Rosa Nude y Laureles Dorados -->
+            <div id="introLogo" class="opacity-0 translate-y-4 transition-all duration-1000 mb-3 animate-float">
+                <svg class="w-32 h-28 mx-auto drop-shadow-md" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+                    <!-- Laureles Dorados y Plata -->
+                    <path d="M58 142C36 124 28 96 36 66" stroke="#c5a059" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="32" cy="116" rx="9" ry="4.5" transform="rotate(-35 32 116)" fill="#c5a059"/>
+                    <ellipse cx="29" cy="96" rx="9" ry="4.5" transform="rotate(-15 29 96)" fill="#94a3b8"/>
+                    <ellipse cx="33" cy="76" rx="9" ry="4.5" transform="rotate(15 33 76)" fill="#c5a059"/>
+                    <ellipse cx="44" cy="132" rx="9" ry="4.5" transform="rotate(-55 44 132)" fill="#94a3b8"/>
+
+                    <path d="M162 142C184 124 192 96 184 66" stroke="#c5a059" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="188" cy="116" rx="9" ry="4.5" transform="rotate(35 188 116)" fill="#c5a059"/>
+                    <ellipse cx="191" cy="96" rx="9" ry="4.5" transform="rotate(15 191 96)" fill="#94a3b8"/>
+                    <ellipse cx="187" cy="76" rx="9" ry="4.5" transform="rotate(-15 187 76)" fill="#c5a059"/>
+                    <ellipse cx="176" cy="132" rx="9" ry="4.5" transform="rotate(55 176 132)" fill="#94a3b8"/>
+
+                    <!-- Birrete Plomo Plata -->
+                    <polygon points="110,22 178,50 110,78 42,50" fill="#64748b" stroke="#94a3b8" stroke-width="2"/>
+                    <polygon points="110,22 178,50 110,64" fill="#94a3b8" opacity="0.85"/>
+                    <path d="M68 62V88C68 98 152 98 152 88V62L110 78L68 62Z" fill="#475569"/>
+                    <!-- Borla Rosa Nude y Oro -->
+                    <path d="M110 50L156 64V94" stroke="#c5a059" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="156" cy="97" r="4.5" fill="#e6a4b4"/>
+
+                    <!-- Diploma Enrollado Crema con Cinta Rosa Nude -->
+                    <g transform="rotate(-14 110 132)">
+                        <rect x="52" y="118" width="116" height="24" rx="12" fill="#fbf9f5" stroke="#c5a059" stroke-width="2"/>
+                        <ellipse cx="164" cy="130" rx="5" ry="11" fill="#e9e3d5" stroke="#c5a059" stroke-width="1.5"/>
+                        <rect x="101" y="117" width="18" height="26" rx="3" fill="#e6a4b4"/>
+                        <path d="M101 142L92 158L104 152L110 142Z" fill="#9e5a68"/>
+                        <path d="M119 142L128 158L116 152L110 142Z" fill="#f3d0d7"/>
+                        <circle cx="110" cy="130" r="5" fill="#9e5a68" stroke="#c5a059" stroke-width="1.5"/>
+                    </g>
+                </svg>
+            </div>
+
+            <span class="text-[11px] sm:text-xs font-cinzel font-extrabold tracking-[0.22em] text-nudeRose-deep uppercase leading-snug">
+                NIVEL INICIAL • EL AMAUTA JOSÉ CARLOS MARIATEGUI
+            </span>
+
+            <div class="promo-pill px-6 py-1.5 rounded-full my-3 inline-flex items-center gap-2.5">
+                <span class="text-gold-light text-xs">★</span>
+                <span class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.24em] text-white uppercase">
+                    Promoción 2026
+                </span>
+                <span class="text-gold-light text-xs">★</span>
+            </div>
+
+            <h1 class="font-playfair text-3xl sm:text-5xl font-extrabold nude-silver-title tracking-wide uppercase mt-1">
+                Líderes del mañana
+            </h1>
+
+            <p class="font-cursive text-3xl sm:text-4xl text-silverSlate-dark mt-2">
+                “Una Noche Inolvidable de Gala y Ensueño”
+            </p>
+
+            <button id="startExperienceBtn" type="button" class="mt-7 group relative inline-flex items-center justify-center px-9 py-4 font-cinzel font-bold rounded-full btn-nude-silver cursor-pointer">
+                <span class="flex items-center gap-3 tracking-[0.16em] text-xs sm:text-sm uppercase">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-nudeRose-soft"></i>
+                    Abrir Invitación de Gala
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE DE AUDIO -->
+    <button id="toggleAudioBtn" type="button" title="Activar/Silenciar Vals Alegre de Gala" aria-label="Activar o silenciar melodía de vals" class="fixed bottom-6 right-6 z-40 p-3.5 rounded-full bg-silverSlate-deep border-2 border-gold-base text-gold-light shadow-[0_8px_24px_rgba(30,41,59,0.35)] hover:scale-110 transition-all cursor-pointer">
+        <i id="audioIcon" data-lucide="volume-2" class="w-5 h-5"></i>
+    </button>
+
+    <!-- ==================================================== -->
+    <!-- TARJETA PRINCIPAL DE LA INVITACIÓN                    -->
+    <!-- ==================================================== -->
+    <main id="mainInvitation" class="relative z-10 min-h-screen opacity-0 pointer-events-none transition-opacity duration-1000 py-8 sm:py-12 px-4 flex flex-col items-center justify-center">
+
+        <article class="w-full max-w-4xl editorial-card rounded-3xl p-4 sm:p-7 relative overflow-hidden my-2">
+
+            <!-- ONDA DECORATIVA SUPERIOR IZQUIERDA (Rosa Nude, Plomo Plata y Oro Suave) -->
+            <svg class="absolute top-0 left-0 w-44 sm:w-64 h-auto pointer-events-none z-20" viewBox="0 0 280 210" fill="none" aria-hidden="true">
+                <path d="M0 0H280C212 30 146 82 94 134C56 172 24 196 0 210V0Z" fill="#f3d0d7"/>
+                <path d="M0 0H250C186 28 126 74 76 124C42 158 18 180 0 192V0Z" fill="#c5a059"/>
+                <path d="M0 0H235C172 26 114 68 68 115C36 146 15 166 0 178V0Z" fill="#94a3b8"/>
+                <path d="M0 0H185C134 22 88 54 48 92C24 116 10 132 0 142V0Z" fill="#64748b"/>
+                <path d="M238 0C178 28 118 72 70 120C38 152 16 172 0 185" stroke="#f3e5ab" stroke-width="2"/>
+            </svg>
+
+            <!-- ONDA DECORATIVA INFERIOR DERECHA (Rosa Nude, Plomo Plata y Oro Suave) -->
+            <svg class="absolute bottom-0 right-0 w-44 sm:w-64 h-auto pointer-events-none z-20 rotate-180" viewBox="0 0 280 210" fill="none" aria-hidden="true">
+                <path d="M0 0H280C212 30 146 82 94 134C56 172 24 196 0 210V0Z" fill="#f3d0d7"/>
+                <path d="M0 0H250C186 28 126 74 76 124C42 158 18 180 0 192V0Z" fill="#c5a059"/>
+                <path d="M0 0H235C172 26 114 68 68 115C36 146 15 166 0 178V0Z" fill="#94a3b8"/>
+                <path d="M0 0H185C134 22 88 54 48 92C24 116 10 132 0 142V0Z" fill="#64748b"/>
+                <path d="M238 0C178 28 118 72 70 120C38 152 16 172 0 185" stroke="#f3e5ab" stroke-width="2"/>
+            </svg>
+
+            <!-- MARCO INTERIOR CON ESQUINAS REDONDEADAS -->
+            <div class="inner-frame p-5 sm:p-10 relative z-10">
+
+                <!-- ENCABEZADO INSTITUCIONAL -->
+                <header class="text-center mb-6 pt-4 sm:pt-2">
+                    <div class="flex items-center justify-center gap-3 mb-2">
+                        <span class="h-[1.5px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-nudeRose-light"></span>
+                        <i data-lucide="graduation-cap" class="w-7 h-7 text-nudeRose-deep"></i>
+                        <span class="h-[1.5px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-silverSlate-slate"></span>
+                    </div>
+
+                    <p class="font-cinzel text-xs sm:text-sm font-extrabold tracking-[0.28em] text-nudeRose-deep uppercase">
+                        NIVEL INICIAL
+                    </p>
+
+                    <div class="my-3">
+                        <span class="promo-pill inline-flex items-center gap-3 px-7 py-2 rounded-full">
+                            <span class="text-gold-light text-xs">★</span>
+                            <span class="font-cinzel text-xs sm:text-base font-extrabold tracking-[0.26em] text-white uppercase">
+                                PROMOCIÓN 2026
+                            </span>
+                            <span class="text-gold-light text-xs">★</span>
+                        </span>
+                    </div>
+
+                    <h2 class="font-cinzel text-sm sm:text-xl font-black tracking-[0.22em] text-silverSlate-deep uppercase mt-2 max-w-xl mx-auto leading-snug">
+                        EL AMAUTA JOSÉ CARLOS MARIATEGUI
+                    </h2>
+                </header>
+
+                <!-- SECCIÓN CENTRAL CON ILUSTRACIÓN DE BIRRETE/DIPLOMA Y TÍTULO CON LAURELES -->
+                <section class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-6">
+                    <!-- Ilustración Birrete Plomo Plata + Diploma con Cinta Rosa Nude + Laureles Dorados -->
+                    <div class="md:col-span-4 flex justify-center">
+                        <svg class="w-40 sm:w-48 h-auto drop-shadow-md" viewBox="0 0 220 190" fill="none" aria-hidden="true">
+                            <!-- Corona de Laurel Dorado y Plata -->
+                            <path d="M56 152C32 132 24 100 34 68" stroke="#c5a059" stroke-width="3.2" stroke-linecap="round"/>
+                            <ellipse cx="42" cy="142" rx="10" ry="5" transform="rotate(-55 42 142)" fill="#c5a059"/>
+                            <ellipse cx="31" cy="124" rx="10" ry="5" transform="rotate(-38 31 124)" fill="#94a3b8"/>
+                            <ellipse cx="27" cy="103" rx="10" ry="5" transform="rotate(-18 27 103)" fill="#c5a059"/>
+                            <ellipse cx="30" cy="82" rx="10" ry="5" transform="rotate(8 30 82)" fill="#94a3b8"/>
+
+                            <path d="M164 152C188 132 196 100 186 68" stroke="#c5a059" stroke-width="3.2" stroke-linecap="round"/>
+                            <ellipse cx="178" cy="142" rx="10" ry="5" transform="rotate(55 178 142)" fill="#c5a059"/>
+                            <ellipse cx="189" cy="124" rx="10" ry="5" transform="rotate(38 189 124)" fill="#94a3b8"/>
+                            <ellipse cx="193" cy="103" rx="10" ry="5" transform="rotate(18 193 103)" fill="#c5a059"/>
+                            <ellipse cx="190" cy="82" rx="10" ry="5" transform="rotate(-8 190 82)" fill="#94a3b8"/>
+
+                            <!-- Birrete Plomo Plata -->
+                            <polygon points="110,20 184,50 110,80 36,50" fill="#64748b" stroke="#94a3b8" stroke-width="2"/>
+                            <polygon points="110,20 184,50 110,65" fill="#94a3b8" opacity="0.85"/>
+                            <path d="M64 63V92C64 103 156 103 156 92V63L110 80L64 63Z" fill="#475569"/>
+                            <!-- Borla Rosa Nude y Oro -->
+                            <path d="M110 50L162 66V98" stroke="#c5a059" stroke-width="3.2" stroke-linecap="round"/>
+                            <circle cx="162" cy="101" r="5" fill="#e6a4b4"/>
+
+                            <!-- Diploma Enrollado con Lazo Rosa Nude -->
+                            <g transform="rotate(-15 110 138)">
+                                <rect x="46" y="122" width="128" height="26" rx="13" fill="#fbf9f5" stroke="#c5a059" stroke-width="2"/>
+                                <ellipse cx="170" cy="135" rx="5.5" ry="12" fill="#e9e3d5" stroke="#c5a059" stroke-width="1.5"/>
+                                <rect x="100" y="121" width="20" height="28" rx="3" fill="#e6a4b4"/>
+                                <path d="M100 148L89 166L103 159L110 148Z" fill="#9e5a68"/>
+                                <path d="M120 148L131 166L117 159L110 148Z" fill="#f3d0d7"/>
+                                <circle cx="110" cy="135" r="5.5" fill="#9e5a68" stroke="#c5a059" stroke-width="1.5"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Título Principal Flanqueado por Ramas de Laurel en Rosa Nude y Plomo Plata -->
+                    <div class="md:col-span-8 text-center">
+                        <p class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.24em] text-gold-dark uppercase mb-2">
+                            GRAN GALA DE GRADUACIÓN
+                        </p>
+
+                        <div class="flex items-center justify-center gap-2 sm:gap-4">
+                            <!-- Rama Laurel Izquierda Rosa Nude -->
+                            <svg class="w-9 sm:w-12 h-24 text-nudeRose-light shrink-0" viewBox="0 0 48 110" fill="none" aria-hidden="true">
+                                <path d="M38 102C18 82 14 48 28 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                <ellipse cx="26" cy="92" rx="8" ry="4" transform="rotate(-42 26 92)" fill="currentColor"/>
+                                <ellipse cx="18" cy="74" rx="8" ry="4" transform="rotate(-25 18 74)" fill="#f3d0d7"/>
+                                <ellipse cx="16" cy="54" rx="8" ry="4" transform="rotate(-8 16 54)" fill="currentColor"/>
+                                <ellipse cx="20" cy="34" rx="8" ry="4" transform="rotate(14 20 34)" fill="#f3d0d7"/>
+                                <ellipse cx="28" cy="16" rx="7" ry="3.5" transform="rotate(32 28 16)" fill="currentColor"/>
+                            </svg>
+
+                            <div>
+                                <h1 class="font-playfair text-4xl sm:text-6xl font-extrabold nude-silver-title tracking-wide uppercase leading-tight">
+                                    Líderes del<br>mañana
+                                </h1>
+                            </div>
+
+                            <!-- Rama Laurel Derecha Plomo Plata -->
+                            <svg class="w-9 sm:w-12 h-24 text-silverSlate-base shrink-0 scale-x-[-1]" viewBox="0 0 48 110" fill="none" aria-hidden="true">
+                                <path d="M38 102C18 82 14 48 28 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                <ellipse cx="26" cy="92" rx="8" ry="4" transform="rotate(-42 26 92)" fill="currentColor"/>
+                                <ellipse cx="18" cy="74" rx="8" ry="4" transform="rotate(-25 18 74)" fill="#cbd5e1"/>
+                                <ellipse cx="16" cy="54" rx="8" ry="4" transform="rotate(-8 16 54)" fill="currentColor"/>
+                                <ellipse cx="20" cy="34" rx="8" ry="4" transform="rotate(14 20 34)" fill="#cbd5e1"/>
+                                <ellipse cx="28" cy="16" rx="7" ry="3.5" transform="rotate(32 28 16)" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FRASE DE GALA -->
+                <div class="text-center my-5">
+                    <p class="font-cursive text-3xl sm:text-5xl text-silverSlate-dark leading-snug">
+                        “Una Noche Inolvidable de Gala y Ensueño”
+                    </p>
+                </div>
+
+                <!-- FILA DE FECHA, UBICACIÓN Y BOTÓN GOOGLE MAPS -->
+                <section class="editorial-panel rounded-2xl p-5 sm:p-6 mb-7">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-center text-center">
+                        <!-- Fecha -->
+                        <div class="flex flex-col items-center md:border-r md:border-silverSlate-base/30 md:pr-4">
+                            <i data-lucide="calendar" class="w-6 h-6 text-nudeRose-deep mb-1.5"></i>
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-nudeRose-deep">
+                                Fecha Confirmada
+                            </span>
+                            <p class="font-playfair font-extrabold text-lg text-silverSlate-deep leading-tight mt-0.5">
+                                Domingo, 20 de<br>Diciembre
+                            </p>
+                            <span class="font-cinzel text-xs font-bold text-gold-dark mt-1.5 tracking-wider">
+                                AÑO 2026 • 05:00 PM
+                            </span>
+                        </div>
+
+                        <!-- Ubicación -->
+                        <div class="flex flex-col items-center md:border-r md:border-silverSlate-base/30 md:px-3">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-silverSlate-slate mb-1.5"></i>
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-silverSlate-slate">
+                                Ubicación del Salón
+                            </span>
+                            <p class="font-playfair font-extrabold text-lg text-silverSlate-deep mt-0.5">
+                                Orquídea Dorada
+                            </p>
+                            <span class="text-xs text-slate-700 font-medium mt-0.5">
+                                Av. Chillón Trapiche 051, Comas
+                            </span>
+                        </div>
+
+                        <!-- Botón Google Maps -->
+                        <div class="flex flex-col items-center justify-center">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Orquidia+Dorada+Av.+Chill%C3%B3n+Trapiche+051+Comas" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl btn-nude-silver font-cinzel font-bold text-xs uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2">
+                                <i data-lucide="map" class="w-4 h-4 shrink-0 text-nudeRose-soft"></i>
+                                <span>Abrir en Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CÓDIGO DE VESTIMENTA (COLORES OFICIALES: ROSA NUDE Y PLOMO PLATA) -->
+                <section class="editorial-panel rounded-2xl p-5 sm:p-6 mb-7">
+                    <div class="text-center mb-4">
+                        <span class="text-[10px] font-cinzel font-bold uppercase tracking-[0.28em] text-gold-dark block">
+                            Colores Oficiales • Nivel Inicial
+                        </span>
+                        <h3 class="font-cinzel text-base sm:text-lg font-extrabold text-silverSlate-deep uppercase tracking-widest mt-0.5 flex items-center justify-center gap-2">
+                            <i data-lucide="shirt" class="w-4 h-4 text-nudeRose-deep"></i> Código de Vestimenta
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Niñas: Rosa Nude -->
+                        <div class="rounded-xl p-4 bg-ivory-100 border border-nudeRose-light/60 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full shrink-0 flex items-center justify-center border-2 border-gold-base shadow-md"
+                                style="background: linear-gradient(135deg, #f3d0d7 0%, #e6a4b4 55%, #d48c9a 100%);">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-silverSlate-deep"></i>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-[10px] font-cinzel font-extrabold uppercase tracking-[0.2em] text-nudeRose-deep block">Niñas</span>
+                                <p class="font-playfair font-bold text-base text-silverSlate-deep">Rosa Nude</p>
+                                <span class="text-xs text-slate-600">Vestido de gala en tono rosa nude</span>
+                            </div>
+                        </div>
+
+                        <!-- Niños: Plomo Plata -->
+                        <div class="rounded-xl p-4 bg-ivory-100 border border-silverSlate-base/60 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full shrink-0 flex items-center justify-center border-2 border-gold-base shadow-md"
+                                style="background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 55%, #64748b 100%);">
+                                <i data-lucide="award" class="w-5 h-5 text-silverSlate-deep"></i>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-[10px] font-cinzel font-extrabold uppercase tracking-[0.2em] text-silverSlate-slate block">Niños</span>
+                                <p class="font-playfair font-bold text-base text-silverSlate-deep">Plomo Plata</p>
+                                <span class="text-xs text-slate-600">Traje formal en tono plomo plata</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PROGRAMA DE LA NOCHE Y CUENTA REGRESIVA -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-7">
+                    <!-- Programa de la Noche (Línea de Tiempo Vertical) -->
+                    <section class="lg:col-span-7 editorial-panel rounded-2xl p-5 sm:p-6">
+                        <div class="text-center mb-5">
+                            <span class="text-[10px] font-cinzel font-bold uppercase tracking-[0.28em] text-gold-dark block">Itinerario Oficial</span>
+                            <h3 class="font-cinzel text-base font-extrabold text-silverSlate-deep uppercase tracking-widest mt-0.5">
+                                Programa de la Noche
+                            </h3>
+                        </div>
+
+                        <div class="relative pl-6 border-l-2 border-nudeRose-light/60 space-y-5 text-xs sm:text-sm">
+                            <div class="relative">
+                                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-nudeRose-light ring-4 ring-ivory-100"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-silverSlate-deep font-semibold">Ingreso / Recepción</span>
+                                    <span class="font-cinzel font-bold text-nudeRose-deep bg-nudeRose-soft/60 px-3 py-1 rounded-lg border border-nudeRose-light/50">04:00 PM</span>
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-gold-base ring-4 ring-ivory-100"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-silverSlate-deep font-semibold">Sesión Fotográfica</span>
+                                    <span class="font-cinzel font-bold text-silverSlate-dark bg-silverSlate-light/40 px-3 py-1 rounded-lg border border-silverSlate-base/40">04:00 PM - 05:00 PM</span>
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-silverSlate-deep ring-4 ring-ivory-100"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-silverSlate-deep font-bold">Ceremonia Principal</span>
+                                    <span class="font-cinzel font-extrabold text-white bg-silverSlate-deep px-3 py-1 rounded-lg border border-gold-base">05:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Cuenta Regresiva -->
+                    <section class="lg:col-span-5 editorial-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-center text-center">
+                        <p class="text-[10px] font-cinzel font-extrabold uppercase tracking-[0.24em] mb-4 text-silverSlate-deep flex items-center justify-center gap-1.5">
+                            <i data-lucide="hourglass" class="w-4 h-4 text-nudeRose-deep"></i> Cuenta Regresiva
+                        </p>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div class="p-3 bg-ivory-100 rounded-xl border border-nudeRose-light/45">
+                                <span id="cd-days" class="text-2xl sm:text-3xl font-black text-nudeRose-deep font-cinzel block">00</span>
+                                <span class="text-[10px] uppercase tracking-wider text-slate-600 font-bold mt-0.5 block">Días</span>
+                            </div>
+                            <div class="p-3 bg-ivory-100 rounded-xl border border-silverSlate-base/40">
+                                <span id="cd-hours" class="text-2xl sm:text-3xl font-black text-silverSlate-deep font-cinzel block">00</span>
+                                <span class="text-[10px] uppercase tracking-wider text-slate-600 font-bold mt-0.5 block">Horas</span>
+                            </div>
+                            <div class="p-3 bg-ivory-100 rounded-xl border border-silverSlate-base/40">
+                                <span id="cd-minutes" class="text-2xl sm:text-3xl font-black text-silverSlate-dark font-cinzel block">00</span>
+                                <span class="text-[10px] uppercase tracking-wider text-slate-600 font-bold mt-0.5 block">Min</span>
+                            </div>
+                            <div class="p-3 bg-ivory-100 rounded-xl border border-gold-base/55">
+                                <span id="cd-seconds" class="text-2xl sm:text-3xl font-black text-gold-dark font-cinzel block">00</span>
+                                <span class="text-[10px] uppercase tracking-wider text-silverSlate-deep font-bold mt-0.5 block">Seg</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- RECORDATORIO DE PUNTUALIDAD -->
+                <section class="rounded-2xl p-4 bg-nudeRose-soft/35 border border-nudeRose-light/50 text-center mb-5">
+                    <div class="flex items-center justify-center gap-2 text-silverSlate-deep mb-1">
+                        <i data-lucide="clock-alert" class="w-4 h-4 text-nudeRose-deep"></i>
+                        <span class="font-cinzel font-extrabold text-xs uppercase tracking-[0.2em]">Recordatorio de Puntualidad</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 font-medium">
+                        Se ruega a todos los invitados asistir con <strong class="text-nudeRose-deep font-bold">puntualidad</strong> para iniciar a tiempo la recepción, sesión fotográfica y ceremonia principal a las <strong class="text-silverSlate-deep font-bold">05:00 PM</strong>.
+                    </p>
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="text-center pt-4 border-t border-silverSlate-base/30 pb-2">
+                    <p class="font-cinzel text-xs font-extrabold tracking-[0.26em] text-silverSlate-deep uppercase">
+                        EL AMAUTA JOSÉ CARLOS MARIATEGUI • NIVEL INICIAL 2026
+                    </p>
+                    <p class="font-playfair italic text-xs text-nudeRose-deep font-semibold mt-1">
+                        “Líderes del mañana — Una Noche Inolvidable de Gala y Ensueño”
+                    </p>
+                </footer>
+
+            </div>
+        </article>
+    </main>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Inicializar íconos y animación de entrada del emblema
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                if (window.lucide) lucide.createIcons();
+                setTimeout(() => {
+                    const logo = document.getElementById('introLogo');
+                    if (logo) logo.classList.remove('opacity-0', 'translate-y-4');
+                }, 220);
+            } catch (err) {
+                console.error('Error al inicializar elementos visuales:', err);
+            }
+        });
+
+        const introScreen = document.getElementById('introScreen');
+        const mainInvitation = document.getElementById('mainInvitation');
+        const startBtn = document.getElementById('startExperienceBtn');
+
+        // Abrir invitación, lanzar confeti rosa nude, plata y dorado e iniciar el vals alegre
+        startBtn.addEventListener('click', () => {
+            try {
+                initAudioSynthesizer();
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 115,
+                        spread: 85,
+                        origin: { y: 0.6 },
+                        colors: ['#f3d0d7', '#e6a4b4', '#cbd5e1', '#94a3b8', '#c5a059']
+                    });
+                }
+                introScreen.classList.add('opacity-0', 'scale-105');
+                setTimeout(() => {
+                    introScreen.classList.add('hidden');
+                    mainInvitation.classList.remove('pointer-events-none', 'opacity-0');
+                }, 850);
+            } catch (err) {
+                console.error('Error al abrir la invitación:', err);
+            }
+        });
+
+        // Partículas luminosas en Rosa Nude, Plomo Plata y Oro Suave sobre fondo marfil
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            if (!canvas) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const sparklePalette = [
+            { rgb: '230, 164, 180' }, // Rosa Nude (#e6a4b4)
+            { rgb: '243, 208, 215' }, // Rosa Nude Suave (#f3d0d7)
+            { rgb: '148, 163, 184' }, // Plomo Plata (#94a3b8)
+            { rgb: '100, 116, 139' }, // Plomo Plata Oscuro (#64748b)
+            { rgb: '197, 160, 89' }   // Dorado Suave (#c5a059)
+        ];
+
+        let pts = Array.from({ length: 65 }, () => {
+            const swatch = sparklePalette[Math.floor(Math.random() * sparklePalette.length)];
+            return {
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.4 + 0.8,
+                sy: Math.random() * -0.45 - 0.15,
+                sx: (Math.random() - 0.5) * 0.25,
+                alpha: Math.random() * 0.45 + 0.15,
+                swatch
+            };
+        });
+
+        function loop() {
+            if (ctx && canvas) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pts.forEach(p => {
+                    p.y += p.sy;
+                    p.x += p.sx;
+                    if (p.y < -10) {
+                        p.y = canvas.height + 10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${p.swatch.rgb}, ${p.alpha})`;
+                    ctx.fill();
+                });
+            }
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+        // Sintetizador Web Audio API: Vals Alegre de Graduación Infantil (compás 3/4 en Do Mayor)
+        let audioCtx = null;
+        let isPlayingAudio = false;
+        let musicalInterval = null;
+
+        // Silencia automáticamente la melodía al cambiar de pestaña, minimizar o salir
+        function muteAudioOnScreenChange() {
+            try {
+                isPlayingAudio = false;
+                if (musicalInterval) {
+                    clearInterval(musicalInterval);
+                    musicalInterval = null;
+                }
+                if (audioCtx && audioCtx.state === 'running') {
+                    audioCtx.suspend();
+                }
+                updateAudioIcon();
+            } catch (err) {
+                console.error('Error al silenciar el audio al cambiar de pantalla:', err);
+            }
+        }
+
+        function playCelestaNote(freq, startTime, duration, volume) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            // Armónico brillante suave tipo celesta / cajita musical infantil
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, startTime);
+
+            const overtoneGain = audioCtx.createGain();
+            overtoneGain.gain.setValueAtTime(volume * 0.18, startTime);
+            overtoneGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.6);
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.linearRampToValueAtTime(volume, startTime + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+            osc.connect(gain);
+            overtone.connect(overtoneGain);
+            overtoneGain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            overtone.start(startTime);
+            osc.stop(startTime + duration + 0.05);
+            overtone.stop(startTime + duration + 0.05);
+        }
+
+        function initAudioSynthesizer() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                isPlayingAudio = true;
+
+                if (!musicalInterval) {
+                    // Secuencia alegre en compás de Vals 3/4 (Do Mayor -> Fa Mayor -> Sol Mayor -> Do Mayor)
+                    const waltzScore = [
+                        // Compás 1 (Do Mayor alegre)
+                        { bass: 261.63, chord: null, melody: 523.25, dur: 0.45 },
+                        { bass: null, chord: [329.63, 392.00], melody: 659.25, dur: 0.35 },
+                        { bass: null, chord: [329.63, 392.00], melody: 783.99, dur: 0.35 },
+                        // Compás 2 (Salto luminoso)
+                        { bass: 196.00, chord: null, melody: 1046.50, dur: 0.55 },
+                        { bass: null, chord: [329.63, 392.00], melody: 880.00, dur: 0.35 },
+                        { bass: null, chord: [329.63, 392.00], melody: 783.99, dur: 0.35 },
+                        // Compás 3 (Fa Mayor dulce)
+                        { bass: 174.61, chord: null, melody: 698.46, dur: 0.55 },
+                        { bass: null, chord: [261.63, 349.23], melody: 880.00, dur: 0.35 },
+                        { bass: null, chord: [261.63, 349.23], melody: 698.46, dur: 0.35 },
+                        // Compás 4 (Do Mayor)
+                        { bass: 261.63, chord: null, melody: 659.25, dur: 0.65 },
+                        { bass: null, chord: [329.63, 392.00], melody: 523.25, dur: 0.35 },
+                        { bass: null, chord: [329.63, 392.00], melody: 587.33, dur: 0.35 },
+                        // Compás 5 (Sol Mayor festivo)
+                        { bass: 196.00, chord: null, melody: 783.99, dur: 0.50 },
+                        { bass: null, chord: [293.66, 392.00], melody: 659.25, dur: 0.35 },
+                        { bass: null, chord: [293.66, 392.00], melody: 587.33, dur: 0.35 },
+                        // Compás 6 (Sol7 -> resolución)
+                        { bass: 246.94, chord: null, melody: 698.46, dur: 0.50 },
+                        { bass: null, chord: [293.66, 392.00], melody: 659.25, dur: 0.35 },
+                        { bass: null, chord: [293.66, 392.00], melody: 587.33, dur: 0.35 },
+                        // Compás 7 (Do Mayor final de frase)
+                        { bass: 261.63, chord: null, melody: 523.25, dur: 0.55 },
+                        { bass: null, chord: [329.63, 392.00], melody: 659.25, dur: 0.35 },
+                        { bass: null, chord: [329.63, 392.00], melody: 783.99, dur: 0.35 },
+                        // Compás 8 (Cierre brillante)
+                        { bass: 261.63, chord: [329.63, 392.00], melody: 1046.50, dur: 0.85 },
+                        { bass: null, chord: null, melody: null, dur: 0.30 },
+                        { bass: null, chord: [329.63, 392.00], melody: 783.99, dur: 0.30 }
+                    ];
+
+                    let step = 0;
+                    function playWaltzBeat() {
+                        if (!audioCtx || audioCtx.state !== 'running' || !isPlayingAudio) return;
+                        const noteData = waltzScore[step % waltzScore.length];
+                        const now = audioCtx.currentTime;
+
+                        // Tiempo 1 del vals: Bajo cálido suave
+                        if (noteData.bass) {
+                            const bassOsc = audioCtx.createOscillator();
+                            const bassGain = audioCtx.createGain();
+                            bassOsc.type = 'triangle';
+                            bassOsc.frequency.setValueAtTime(noteData.bass, now);
+                            bassGain.gain.setValueAtTime(0.0001, now);
+                            bassGain.gain.linearRampToValueAtTime(0.065, now + 0.03);
+                            bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+                            bassOsc.connect(bassGain);
+                            bassGain.connect(audioCtx.destination);
+                            bassOsc.start(now);
+                            bassOsc.stop(now + 0.6);
+                        }
+
+                        // Tiempos 2 y 3 del vals: Acompañamiento ligero "um-pa-pa"
+                        if (noteData.chord) {
+                            noteData.chord.forEach(cFreq => {
+                                playCelestaNote(cFreq, now, 0.28, 0.022);
+                            });
+                        }
+
+                        // Melodía principal brillante tipo cajita musical / celesta
+                        if (noteData.melody) {
+                            playCelestaNote(noteData.melody, now, noteData.dur, 0.065);
+                        }
+
+                        step++;
+                    }
+
+                    musicalInterval = setInterval(playWaltzBeat, 380);
+                }
+
+                updateAudioIcon();
+            } catch (err) {
+                console.error('Error al iniciar el vals alegre:', err);
+            }
+        }
+
+        document.getElementById('toggleAudioBtn').addEventListener('click', () => {
+            try {
+                if (!audioCtx || !musicalInterval) {
+                    initAudioSynthesizer();
+                    return;
+                }
+                if (!isPlayingAudio) {
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    isPlayingAudio = true;
+                } else {
+                    if (audioCtx.state === 'running') {
+                        audioCtx.suspend();
+                    }
+                    isPlayingAudio = false;
+                }
+                updateAudioIcon();
+            } catch (err) {
+                console.error('Error al alternar el audio:', err);
+            }
+        });
+
+        // Silenciado automático al cambiar de pantalla, pestaña o perder foco
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                muteAudioOnScreenChange();
+            }
+        });
+        window.addEventListener('blur', muteAudioOnScreenChange);
+        window.addEventListener('pagehide', muteAudioOnScreenChange);
+        window.addEventListener('beforeunload', muteAudioOnScreenChange);
+
+        function updateAudioIcon() {
+            const icon = document.getElementById('audioIcon');
+            if (icon) {
+                icon.setAttribute('data-lucide', isPlayingAudio ? 'volume-2' : 'volume-x');
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        // Cuenta regresiva hacia el Domingo 20 de Diciembre de 2026 a las 05:00 PM (17:00)
+        const target = new Date("2026-12-20T17:00:00").getTime();
+
+        function updateCountdown() {
+            try {
+                const now = new Date().getTime();
+                const diff = target - now;
+                if (diff <= 0) return;
+
+                document.getElementById('cd-days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+                document.getElementById('cd-hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+                document.getElementById('cd-minutes').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+                document.getElementById('cd-seconds').innerText = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
+            } catch (err) {
+                console.error('Error al actualizar cuenta regresiva:', err);
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
